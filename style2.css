@@ -1,0 +1,249 @@
+/* ====== GLOBAL RESET ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-color: #95B2EE;
+  --secondary-color1: #D0D9F6;
+  --secondary-color2: #D0D9F6;
+  --bg-color: #FFFDF6;
+  --bg-color2: #EFF1FA;
+  --text-color: #333333;
+}
+
+body {
+  background-color: var(--bg-color);
+  font-family: 'Inter', sans-serif;
+  color: var(--text-color);
+  line-height: 1.5;
+}
+
+/* ====== HEADER ====== */
+header {
+  width: 100%;
+  position: fixed;
+  padding: 1rem 15%;
+  background-color: var(--bg-color);
+  z-index: 10;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav a {
+  text-decoration: none;
+  font-size: 1.25rem;
+  color: var(--text-color);
+}
+
+nav li {
+  list-style: none;
+}
+
+.settings-items {
+  display: none;
+}
+
+/* ====== LAYOUT GRID ====== */
+main {
+  padding-top: 4rem; /* more space for fixed header */
+  max-width: 1440px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(200px, 16.67%) 1fr minmax(200px, 27.56%);
+  gap: 1rem;
+}
+
+section, aside {
+  background-color: var(--bg-color2);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+/* ====== SIDEBAR ====== */
+aside {
+  width: 15.5em;
+  display: grid;
+  grid-auto-rows: min-content;
+  gap: 0.25rem;
+}
+/* .sideBar{
+  width: 100%;
+} */
+
+.sideBar li {
+  border: 1px solid var(--secondary-color2);
+  padding: 0.5rem  1rem;
+
+  /* display: flex; */
+  /* width: 240px; */
+}
+
+aside a {
+  color: var(--text-color);
+  padding: 0.5rem 1.5rem;
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 500;
+  display: block;
+  /* width: 100%; */
+}
+
+
+
+aside a:hover {
+  background-color: var(--secondary-color1);
+  border-radius: 4px;
+}
+
+/* Search Bar */
+aside .searchBar {
+  background-color: var(--secondary-color1);
+  display: flex;
+  border-radius: 15px;
+  align-items: center;
+  padding: 0 0.5rem;
+  /* width: 100%; */
+}
+
+aside .searchBar input {
+  font: normal 1.2rem , sans-serif;
+  font-weight: 400;
+  color: var(--text-color);
+  background: none;
+  border: none;
+  flex: 1;
+  padding-left: 0.5rem;
+}
+
+aside .searchBar img {
+  background: none;
+}
+
+/* ====== TASKS SECTION ====== */
+.tasksSection {
+  background-color: var(--bg-color);
+}
+
+.dayBox {
+  background-color: var(--primary-color);
+  padding: 0 1.25rem;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+}
+
+.dayBox h3 {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.dayBox h4 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.addTaskBox , .Subtask-Section{
+  display: flex;
+  background-color: #D9D9D9;
+  width: 100%;
+  height: 75px;
+  margin-bottom: 1rem;
+  align-items: center;
+  border-radius: 6px;
+}
+.Subtask-Section {
+  height: 50px;
+}
+
+
+.addTaskBox button,
+.addTaskBox input, .Subtask-Section button,
+.Subtask-Section input{
+  background-color: inherit;
+  border: none;
+}
+
+.addTaskBox input  {
+  color: #5B5A5A;
+  font-size: 1.2rem;
+  flex: 1;
+}
+.Subtask-Section input {
+  font-size: 0.75rem;
+}
+.description textarea{
+  background-color: var(--bg-color);
+  width: 100%;
+}
+.tasksBox {
+  width: 100%;
+}
+.deletebtn{
+  flex: 1;
+  border: none;
+  padding-right: 1rem;
+}
+
+/* .addTask-Section{
+  display: none;
+} */
+
+/* ====== TASKS LIST ====== */
+.done {
+  text-decoration: line-through;
+  color: gray;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1rem;
+}
+
+li button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.25rem;
+
+}
+
+li button img {
+  width: 16px;
+  height: 16px;
+}
+
+
+/* .show{
+  display: none;
+  visibility: hidden;
+} */
+
+/* ====== RESPONSIVE BREAKPOINTS ====== */
+@media (max-width: 1024px) {
+  main {
+    grid-template-columns: 200px 1fr 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+  /* aside {
+    display: none; /* can be toggled with JS */
+  /* }  */
+
+  /* .addTask-Section{
+    display: none;
+  } */
+}
