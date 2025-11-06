@@ -1,0 +1,10 @@
+
+    // CheckBox to mark a Task completed 
+
+    let checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    if(checkbox){
+        Task.done = "true";
+        console.log(Task);
+
+    }        checkbox.setAttribute("done",Task.done);

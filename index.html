@@ -8,55 +8,39 @@
         <title>to-do-app</title>
 </head>
 <body>
-    <!-- <header>
+    <header>
         <nav>
-        <li><a href="#" class="logo">logo</a></li>
-        <li><a href="#" class="notifications" class="fa fa-search"> notifications</a></li>
-        <li><a href="#" class="Settings" > Settings</a></li>
+        <li><a href="#" class="logo" ><img src="assets and inspitration/icons8-microsoft-todo-2019-48.png" alt=""></a></li>
+        <li><a href="#" class="notifications" class="fa fa-search"> <img src="assets and inspitration/notifications_24dp_1E1E1C_FILL0_wght400_GRAD0_opsz24.svg" alt=""></a></li>
+        <li><a href="#" class="setting-icon" > <img src="assets and inspitration/settings_24dp_1E1E1C_FILL0_wght400_GRAD0_opsz24.svg" alt=""> </a></li>
                 <div class="settings-items">
-                    <li><a href="#"> General</a></li>
-                    <li><a href="#"> Pomodoro timer </a></li>
-                    <li><a href="#"> Account </a></li>
-                    <li><a href="#"> theme</a></li>
+                    <li><a href="#"> <img src="assets and inspitration/dehaze_24dp_1E1E1C_FILL0_wght400_GRAD0_opsz24.svg" alt="General"> </a></li>
+                    <li><a href="#"> <img src="assets and inspitration/account_circle_24dp_1E1E1C_FILL0_wght400_GRAD0_opsz24.svg" alt="Account"> </a></li>
+                    <li><a href="#"> <img src="assets and inspitration/timer_24dp_1E1E1C_FILL0_wght400_GRAD0_opsz24.svg" alt="pomodoroTimer"></a></li>
+                    <li><a href="#"> <img src="assets and inspitration/dark_mode_24dp_1E1E1C_FILL0_wght400_GRAD0_opsz24.svg" alt="DarkTheme"></a></li>
                 </div>    
         
 
         </nav>
     </header>
     
-    <aside>
-        <ul>
-             <li><a href="#" class="Account">Account</a></li>              
-        </ul>
-              
-        <ul>
-            <li><a href="#today-tasks" class="today">today</a></li>
-            <li><a href="#" class="tomorrow" >tomorrow </a></li>
-        </ul>
 
-    </aside> -->
     <main>
     <aside class="sideBar">
         <li><a href="" class="Profile"> Profile</a></li>
-        <!-- <search ></search> -->
         <div class="searchBar">
             <input type="search" placeholder="search" class="search" >
             <img src="assets and inspitration/Icon.svg"> </img>
         </div> 
         <li> <a href="" class="Today">Today</a></li>
-        <li> <a href="" class="Today">tomorrow</a></li>
+        <li> <a href="" class="tomorrow">tomorrow</a></li>
         <li> <a href="" class="Planned">Planned</a></li>
         <li> <a href="" class="Important">Important</a></li>
-        <li> <a href="" class="Completed">Completed</a></li>
+        <li> <a href="#Compeleted" class="Completed">Completed</a></li>
         <li> <a href="" class="Tasks">Tasks</a></li>
-
-
-
     </aside>
 
     <section class="tasksSection">
-     <!-- <h1>My To-Do-list</h1> -->
-
         <div class="dayBox">
         <h3 class="day"> Today</h3>
         <h4 type="date" id="date">  </h4>   
@@ -64,30 +48,34 @@
 
         <div id="tasks"> 
               <div class="addTaskBox">
-               <button class="addtask-btn" ><img src="assets and inspitration\add.svg" alt="add.svg">
+               <button id="addtask-btn" >
+                    <img src="assets and inspitration\add.svg" alt="add.svg">
                </button>
                <input id="task-input" type="text" placeholder="Add a task to “tasks” , press [Enter] to save  ">
                <!-- <button class="details-btn"></button> -->
            </div>
         <hr>
-        <ul id="tasksBox">
-            <h3>My tasks</h3>        
-            
-            
-        </ul>
+        <div id="tasksBox">
+
+        </div>
+
             </div>  
-            <br>
-    <hr>
+            <div id="Compeleted" >
+
+    </div>       
+            
     
     
-    <br>
+    
     </section >
+
+
     <section class="addTask-Section">
         <input type="checkbox" src="assets and inspitration\checkbox.svg">
         <h3 id="task-name"></h3>
         <h3>Task Details</h3>
         <div class="Subtask-Section">
-               <button class="add-subtask-btn"><img src="assets and inspitration\add.svg" alt="add.svg">
+               <button id="add-subtask-btn"><img src="assets and inspitration\add.svg" alt="add.svg">
                </button>
                <input id="SubTask-input" type="text" placeholder="Add a Subtask ">
         </div>
@@ -100,15 +88,15 @@
                 <img src="assets and inspitration/delete.svg" alt="" class="deleteIcon">
             </button>
         </div>
-        </section>
-    <!-- <img src="assets and inspitration/delete.svg" alt="delete"> -->
+    </section>
+
+
     </main>
 
+<script type="module" src="main.js"></script>
+<script src="task.js" type="module"></script>
+<script src="util.js" type="module"></script>
 
-<!-- <script src="task.js" type="module"></script> -->
-<!-- <script src="util.js" type="module"></script> -->
-<!-- <script src="task.js" ></script> -->
-<script src="version2 copy.js" ></script>
 </body>
 
 </html>

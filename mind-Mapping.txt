@@ -1,0 +1,57 @@
+done :
+
+add task is a main function that : 
+01_ get the input and trim it = 'TaskInput'
+02_added to array
+03_added to page
+04_get element from localStorage
+06_understand how to delete a task and fix the issue of appearing all the task when refreshing
+07_ add  complete task in an CompleteTaskArray and in complete section(with CompletedTaskArray)
+07_ change the done in arrayTask to true when clicking
+-- CompleteTasks Section that show the CompletedTaskArray
+in progress :
+-- Style the header  pose it on the right
+
+
+ 
+08_ (not obligation ) add subtask
+
+09_ pomodoro timer
+
+10_notes
+
+
+notice :
+ 
+js files : 
+task.js
+main.js
+index.html
+style2.css
+
+
+
+when finish push those files ,delete the others  to github and put it on your portfolio
+
+
+
+notice : understand ,think, do not copy => succes in programming 
+
+
+GOAL :: understand master JS vanilla , your GOAL is not to build a todoapp , 
+
+
+
+
+
+
+
+
+
+توكلي على الله  بالتوفيق 
+
+
+
+
+
+

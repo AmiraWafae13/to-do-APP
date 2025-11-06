@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do App with Subtasks</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .task-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .subtask-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            margin-bottom: 15px;
+            color: #4a6fa5;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        
+        .add-task-box {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        
+        input[type="text"] {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        button {
+            background: #4a6fa5;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin-left: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        
+        button img {
+            width: 16px;
+            height: 16px;
+            margin-right: 5px;
+        }
+        
+        ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+        
+        .Task {
+            display: flex;
+            align-items: center;
+            padding: 12px 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .Task:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .Task input[type="checkbox"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+        
+        .Task-Title {
+            flex: 1;
+            font-size: 16px;
+        }
+        
+        .Delete-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            opacity: 0.5;
+        }
+        
+        .Delete-button:hover {
+            opacity: 1;
+        }
+        
+        .done .Task-Title {
+            text-decoration: line-through;
+            color: #888;
+        }
+        
+        .subtask {
+            margin-left: 30px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .subtask .Task-Title:before {
+            content: "↳ ";
+            color: #999;
+        }
+        
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .date {
+            color: #777;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="task-section">
+            <div class="task-header">
+                <h2>Today's Tasks</h2>
+                <div class="date" id="date"></div>
+            </div>
+            
+            <div class="add-task-box">
+                <input id="task-input" type="text" placeholder="Add a new task...">
+                <button class="addtask-btn">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48bGluZSB4MT0iMTIiIHkxPSI1IiB4Mj0iMTIiIHkyPSIxOSI+PC9saW5lPjxsaW5lIHgxPSI1IiB5MT0iMTIiIHgyPSIxOSIgeTI9IjEyIj48L2xpbmU+PC9zdmc+" alt="Add">
+                    Add
+                </button>
+            </div>
+            
+            <ul id="tasksBox"></ul>
+        </div>
+        
+        <div class="subtask-section">
+            <h2>Subtasks</h2>
+            
+            <div class="add-task-box">
+                <input id="SubTask-input" type="text" placeholder="Add a subtask for selected task...">
+                <button class="add-subtask-btn">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48bGluZSB4MT0iMTIiIHkxPSI1IiB4Mj0iMTIiIHkyPSIxOSI+PC9saW5lPjxsaW5lIHgxPSI1IiB5MT0iMTIiIHgyPSIxOSIgeTI9IjEyIj48L2xpbmU+PC9zdmc+" alt="Add">
+                    Add
+                </button>
+            </div>
+            
+            <ul id="SubtasksBox"></ul>
+        </div>
+    </div>
+
+    <script>
+        // Set current date
+        const dateElement = document.getElementById('date');
+        const today = new Date();
+        dateElement.textContent = today.toLocaleDateString('en-US', { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        });
+
+        //btn submit
+        let btnAddTask = document.querySelector(".addtask-btn");
+        let btnAddSubTask = document.querySelector(".add-subtask-btn");
+
+        //Inputs
+        let Input = document.querySelector("#task-input");
+        let InputTask = document.querySelector("#SubTask-input");
+
+        //boxes 
+        let Taskbox = document.querySelector("#tasksBox");
+        let SubTaskbox = document.querySelector("#SubtasksBox");
+
+        let ArrayofTasks = [];
+        let ArrayofSubTasks = []; 
+        let selectedTaskId = null;
+
+        function updatePage(ArrayofTasks, tasks){
+            if(localStorage.getItem(tasks)){
+                ArrayofTasks = JSON.parse(localStorage.getItem(tasks));
+                addElementToBox(ArrayofTasks, Taskbox);
+                console.log("Tasks found in local storage");
+            } else {
+                console.log("No tasks in local storage");
+            }
+        }
+
+        // Initialize the page
+        updatePage(ArrayofTasks, "tasks");
+        updatePage(ArrayofSubTasks, "SubTasks");
+
+        // Event listeners
+        btnAddTask.addEventListener("click", () => addTask(Input, Taskbox, ArrayofTasks, "tasks"));
+        btnAddSubTask.addEventListener("click", () => addSubTask(InputTask, SubTaskbox, ArrayofSubTasks, "SubTasks"));
+        
+        // Allow adding tasks with Enter key
+        Input.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+                addTask(Input, Taskbox, ArrayofTasks, "tasks");
+            }
+        });
+        
+        InputTask.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") {
+                addSubTask(InputTask, SubTaskbox, ArrayofSubTasks, "SubTasks");
+            }
+        });
+
+        function addTask(Input, Taskbox, ArrayofTasks, tasks){
+            let TaskTitle = Input.value.trim();
+
+            if(TaskTitle === ""){
+                alert("Please enter a task");
+            } else {
+                addTaskToArray(ArrayofTasks, TaskTitle);
+                updateLocalStorage(ArrayofTasks, Taskbox, tasks);
+                Input.value = "";
+            }
+        }
+        
+        function addSubTask(Input, Taskbox, ArrayofSubTasks, tasks){
+            if (!selectedTaskId) {
+                alert("Please select a task first to add subtasks");
+                return;
+            }
+            
+            let TaskTitle = Input.value.trim();
+            
+            if(TaskTitle === ""){
+                alert("Please enter a subtask");
+            } else {
+                // Add parent task ID to the subtask
+                addSubTaskToArray(ArrayofSubTasks, TaskTitle, selectedTaskId);
+                updateLocalStorage(ArrayofSubTasks, Taskbox, tasks);
+                Input.value = "";
+            }
+        }
+
+        function addTaskToArray(ArrayofTasks, TaskTitle){
+            const Task = {
+                Id: Date.now(),
+                title: TaskTitle,
+                done: false,
+            };
+            ArrayofTasks.push(Task);
+        }
+        
+        function addSubTaskToArray(ArrayofSubTasks, TaskTitle, parentId){
+            const Task = {
+                Id: Date.now(),
+                title: TaskTitle,
+                done: false,
+                parentId: parentId
+            };
+            ArrayofSubTasks.push(Task);
+        }
+
+        function addElementToBox(ArrayofTasks, Taskbox){
+            Taskbox.innerHTML = "";
+            
+            // Check if we're showing tasks or subtasks
+            const isSubtaskBox = Taskbox.id === "SubtasksBox";
+            
+            ArrayofTasks.forEach(Task => {
+                // For subtask box, only show subtasks for the selected task
+                if (isSubtaskBox && Task.parentId !== selectedTaskId) {
+                    return;
+                }
+                
+                let Myelement = document.createElement("li");
+                Myelement.className= "Task";
+                Myelement.setAttribute("TaskID", Task.Id);
+                
+                // Add subtask class if it's a subtask
+                if (Task.parentId) {
+                    Myelement.classList.add("subtask");
+                }
+
+                let span = document.createElement("span");
+                span.className = "Task-Title";
+                span.textContent = Task.title;
+                Myelement.appendChild(span);
+
+                // delete button 
+                let deletebtn = document.createElement("button");
+                deletebtn.className = "Delete-button";
+
+                let buttonimg = document.createElement("img");
+                buttonimg.setAttribute("src", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNjY2MiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cG9seWxpbmUgcG9pbnRzPSIzIDYgNSA2IDIxIDYiPjwvcG9seWxpbmU+PHBhdGggZD0iTTE5IDZ2MTRhMiAyIDAgMCAxLTIgMkg3YTIgMiAwIDAgMS0yLTJWNm0zIDBWNGEyIDIgMCAwIDEgMi0yaDRhMiAyIDAgMCAxIDIgMnYyIj48L3BhdGg+PC9zdmc+");
+                buttonimg.setAttribute("alt", "Delete");
+
+                deletebtn.appendChild(buttonimg);
+
+                // CheckBox to mark a Task completed 
+                let checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.checked = Task.done;
+                
+                if (Task.done) {
+                    Myelement.classList.add("done");
+                }
+
+                // Toggle done status when checkbox changes
+                checkbox.addEventListener("change", () => {
+                    Myelement.classList.toggle("done");
+                    Task.done = checkbox.checked;
+                    updateLocalStorage(ArrayofTasks, Taskbox, isSubtaskBox ? "SubTasks" : "tasks");
+                }); 
+
+                // For main tasks, add click handler to select for subtasks
+                if (!Task.parentId) {
+                    Myelement.addEventListener("click", (e) => {
+                        if (e.target !== checkbox && e.target !== deletebtn && e.target !== buttonimg) {
+                            // Remove previous selection
+                            document.querySelectorAll('.Task').forEach(task => {
+                                task.style.backgroundColor = '';
+                            });
+                            
+                            // Highlight selected task
+                            Myelement.style.backgroundColor = "#e6f2ff";
+                            selectedTaskId = Task.Id;
+                            
+                            // Update subtasks display
+                            updateSubTasksDisplay();
+                        }
+                    });
+                }
+
+                // Delete function when clicked on delete
+                deletebtn.addEventListener("click", () => {
+                    if (isSubtaskBox) {
+                        // Remove from array
+                        const index = ArrayofTasks.findIndex(t => t.Id === Task.Id);
+                        if (index !== -1) {
+                            ArrayofTasks.splice(index, 1);
+                        }
+                    } else {
+                        // For main tasks, also remove associated subtasks
+                        const index = ArrayofTasks.findIndex(t => t.Id === Task.Id);
+                        if (index !== -1) {
+                            ArrayofTasks.splice(index, 1);
+                        }
+                        
+                        // Remove associated subtasks
+                        const subtasks = JSON.parse(localStorage.getItem("SubTasks") || "[]");
+                        const updatedSubtasks = subtasks.filter(st => st.parentId !== Task.Id);
+                        localStorage.setItem("SubTasks", JSON.stringify(updatedSubtasks));
+                    }
+                    
+                    Myelement.remove();
+                    updateLocalStorage(ArrayofTasks, Taskbox, isSubtaskBox ? "SubTasks" : "tasks");
+                });
+
+                Myelement.appendChild(deletebtn);
+                Myelement.prepend(checkbox);
+                Taskbox.appendChild(Myelement);
+            });
+        }
+        
+        function updateSubTasksDisplay() {
+            const subtasks = JSON.parse(localStorage.getItem("SubTasks") || "[]");
+            addElementToBox(subtasks, SubTaskbox);
+        }
+
+        function updateLocalStorage(ArrayofTasks, Taskbox, tasks){
+            localStorage.setItem(tasks, JSON.stringify(ArrayofTasks));
+            addElementToBox(ArrayofTasks, Taskbox);
+        }
+    </script>
+</body>
+</html>
