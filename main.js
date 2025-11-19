@@ -1,6 +1,6 @@
   //main.js  file :
   
-  import { GenerateDate, showSettings } from "./util.js";
+  import { GenerateDate, PomodoroTimer,StopTimer, showSettings} from "./util.js";
 
     import {Addtask,addElementsToPage } from "./task.js";
 
@@ -35,3 +35,10 @@ completedLink.addEventListener("click",()=>{
 
     GenerateDate();
     showSettings();
+   let pomodoroDiv = document.getElementById("pomodoroDiv");
+    // console.log(pomodoroDiv);
+
+
+    let StartBTN = document.querySelector("#StartTask-btn").onclick =()  => PomodoroTimer(pomodoroDiv,1500);
+    let StopBTN = document.querySelector("#Stop_btn").onclick =()  => StopTimer(); 
+    

@@ -149,7 +149,7 @@ Taskbox.appendChild(li);
 
 
 function AddDataFromLocalStorage(tasksArray){
-// console.log("tasksArray"+JSON.stringify(tasksArray));
+
  //  Save Task to localstorage
    window.localStorage.setItem("tasks",JSON.stringify(tasksArray));  //stringify : convert Object to String            
 
@@ -174,7 +174,6 @@ function deleteTask(taskID){
 
 
 function toggleStatusTask(taskID){
-    // console.log(taskID);
 
 
     //mark the task attribute true
@@ -203,14 +202,24 @@ function addtasktoCompletedTasksArray(CompleteTasksArray){
         for (let index = 0; index < tasksArray.length; index++) {
             if(tasksArray[index].done == true  ){
                 CompleteTasksArray.push(tasksArray[index]);
-                // console.log(CompleteTasksArray);
                 window.localStorage.setItem("Complete-tasks",JSON.stringify(CompleteTasksArray)); 
             }
             else{
                 
             }
-        //  return CompleteTasksArray;   
+   
         }
-// console.log(CompleteTasksArray);
-// export{CompleteTasksArray};
+
 }
+let NotesArea = document.getElementById("Notes");
+console.log(NotesArea);
+function AddNotes(NotesArea){
+    // Listen for input changes
+NotesArea.addEventListener("input", (event) => {
+    
+  console.log("Textarea content changed:", event.target.value);
+});
+
+
+}
+AddNotes(NotesArea);

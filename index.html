@@ -26,7 +26,7 @@
     
 
     <main>
-    <aside class="sideBar">
+     <aside class="sideBar">
         <li><a href="" class="Profile"> Profile</a></li>
         <div class="searchBar">
             <input type="search" placeholder="search" class="search" >
@@ -38,20 +38,34 @@
         <li> <a href="" class="Important">Important</a></li>
         <li> <a href="#Compeleted" class="Completed">Completed</a></li>
         <li> <a href="" class="Tasks">Tasks</a></li>
-    </aside>
+    </aside> 
 
     <section class="tasksSection">
         <div class="dayBox">
         <h3 class="day"> Today</h3>
         <h4 type="date" id="date">  </h4>   
         </div>
+        <div id="pomodoro">
+
+            <button id="StartTask-btn" >
+                 <img src="assets and inspitration/play_circle_24dp_1E1E1C_FILL0_wght400_GRAD0_opsz24.svg" alt="add.svg">
+            </button>
+            <div id="pomodoroDiv"></div>
+            <button id="Stop_btn" > <img src="assets and inspitration/stop_circle_24dp_1E1E1C_FILL0_wght400_GRAD0_opsz24 (1).svg" alt=""></button>
+            <p id="FocusLabel">  </p>
+        </div>
+
 
         <div id="tasks"> 
               <div class="addTaskBox">
-               <button id="addtask-btn" >
-                    <img src="assets and inspitration\add.svg" alt="add.svg">
-               </button>
-               <input id="task-input" type="text" placeholder="Add a task to “tasks” , press [Enter] to save  ">
+                  <button id="addtask-btn" >
+                       <img src="assets and inspitration\add.svg" alt="add.svg">
+                  </button>
+                  <button id="StartTask-btn" >
+                       <img src="assets and inspitration/play_circle_24dp_1E1E1C_FILL0_wght400_GRAD0_opsz24.svg" alt="add.svg">
+                  </button>
+                  <input id="task-input" type="text" placeholder="Add a task to “tasks” , press [Enter] to save  ">
+               <input type="number" class="pomodoroTimer"  ><img src="assets and inspitration/timer_24dp_1E1E1C_FILL0_wght400_GRAD0_opsz24.svg" alt="timer">
                <!-- <button class="details-btn"></button> -->
            </div>
         <hr>
@@ -62,7 +76,7 @@
             </div>  
             <div id="Compeleted" >
 
-    </div>       
+            </div>       
             
     
     
@@ -70,7 +84,7 @@
     </section >
 
 
-    <section class="addTask-Section">
+     <section class="addTask-Section">
         <input type="checkbox" src="assets and inspitration\checkbox.svg">
         <h3 id="task-name"></h3>
         <h3>Task Details</h3>
@@ -80,14 +94,15 @@
                <input id="SubTask-input" type="text" placeholder="Add a Subtask ">
         </div>
             <ul id="SubtasksBox"></ul>
-        <div class="description">
-            <textarea name="description" id="description"></textarea>
-        </div>
+         <div class="NotesDiv"> 
+<textarea name="notes" id="Notes"></textarea>
+
         <div>
             <button class="deletebtn">
                 <img src="assets and inspitration/delete.svg" alt="" class="deleteIcon">
             </button>
         </div>
+
     </section>
 
 
